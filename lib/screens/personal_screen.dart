@@ -60,6 +60,12 @@ class _PersonalScreenState extends State<PersonalScreen> {
         emailController.text.isEmpty ||
         passwordController.text.isEmpty ||
         selectedDate == null) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text("Please fill in all fields."),
+          backgroundColor: Colors.red,
+        ),
+      );
       return;
     }
 
@@ -97,6 +103,17 @@ class _PersonalScreenState extends State<PersonalScreen> {
         border: const OutlineInputBorder(),
       ),
     );
+  }
+
+  @override
+  void dispose() {
+    firstNameController.dispose();
+    lastNameController.dispose();
+    emailController.dispose();
+    passwordController.dispose();
+    birthDateController.dispose();
+
+    super.dispose();
   }
 
   @override
